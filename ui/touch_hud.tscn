@@ -1,0 +1,144 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/touch_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joy_base"]
+bg_color = Color(0.08, 0.12, 0.16, 0.42)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joy_knob"]
+bg_color = Color(0.95, 0.97, 1, 0.72)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[node name="TouchHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="CameraSwipeArea" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 11
+anchor_left = 0.42
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="JoystickArea" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -240.0
+offset_right = 264.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Base" type="Panel" parent="JoystickArea"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 24.0
+offset_right = 208.0
+offset_bottom = 204.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_joy_base")
+
+[node name="Knob" type="Panel" parent="JoystickArea/Base"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 54.0
+offset_right = 126.0
+offset_bottom = 126.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_joy_knob")
+
+[node name="Buttons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -230.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="JumpButton" type="Button" parent="Buttons"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 95.0
+offset_right = 245.0
+offset_bottom = 195.0
+theme_override_font_sizes/font_size = 20
+text = "JUMP"
+
+[node name="RunButton" type="Button" parent="Buttons"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 115.0
+offset_right = 120.0
+offset_bottom = 195.0
+toggle_mode = true
+theme_override_font_sizes/font_size = 18
+text = "RUN"
+
+[node name="InteractButton" type="Button" parent="Buttons"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 0.0
+offset_right = 245.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 17
+text = "INTERACT"
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 620.0
+offset_bottom = 54.0
+theme_override_constants/separation = 12
+
+[node name="PerfLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "FPS: -- | Draw: -- | Mem: -- MB"
+
+[node name="GfxButton" type="Button" parent="TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "GFX: LOW"
+
+[node name="ToastLabel" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 64.0
+offset_right = 220.0
+offset_bottom = 98.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+text = ""
