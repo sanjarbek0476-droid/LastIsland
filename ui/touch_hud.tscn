@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/touch_hud.gd" id="1_hud"]
 
@@ -20,6 +20,38 @@ corner_radius_top_left = 40
 corner_radius_top_right = 40
 corner_radius_bottom_right = 40
 corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.06, 0.09, 0.12, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.2)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 10
+content_margin_top = 8
+content_margin_right = 10
+content_margin_bottom = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+bg_color = Color(0.07, 0.1, 0.14, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.72, 0.35, 0.7)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 18
+content_margin_top = 16
+content_margin_right = 18
+content_margin_bottom = 16
 
 [node name="TouchHUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -71,70 +103,200 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -280.0
-offset_top = -230.0
+offset_left = -290.0
+offset_top = -250.0
 offset_right = -20.0
 offset_bottom = -20.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 
+[node name="PromptLabel" type="Label" parent="Buttons"]
+layout_mode = 0
+offset_left = -20.0
+offset_top = -12.0
+offset_right = 265.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 0.94, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 2
+text = ""
+
 [node name="JumpButton" type="Button" parent="Buttons"]
 layout_mode = 0
-offset_left = 140.0
-offset_top = 95.0
-offset_right = 245.0
-offset_bottom = 195.0
+offset_left = 150.0
+offset_top = 115.0
+offset_right = 255.0
+offset_bottom = 215.0
 theme_override_font_sizes/font_size = 20
 text = "JUMP"
 
 [node name="RunButton" type="Button" parent="Buttons"]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 115.0
-offset_right = 120.0
-offset_bottom = 195.0
+offset_left = 30.0
+offset_top = 135.0
+offset_right = 130.0
+offset_bottom = 215.0
 toggle_mode = true
 theme_override_font_sizes/font_size = 18
 text = "RUN"
 
 [node name="InteractButton" type="Button" parent="Buttons"]
 layout_mode = 0
-offset_left = 140.0
-offset_top = 0.0
-offset_right = 245.0
-offset_bottom = 80.0
+offset_left = 150.0
+offset_top = 20.0
+offset_right = 255.0
+offset_bottom = 100.0
 theme_override_font_sizes/font_size = 17
 text = "INTERACT"
 
 [node name="TopBar" type="HBoxContainer" parent="."]
-offset_left = 16.0
-offset_top = 14.0
-offset_right = 620.0
-offset_bottom = 54.0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = 760.0
+offset_bottom = 44.0
 theme_override_constants/separation = 12
+
+[node name="TimeLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 17
+text = "Day 1/10 | 08:00"
 
 [node name="PerfLabel" type="Label" parent="TopBar"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 18
-text = "FPS: -- | Draw: -- | Mem: -- MB"
+theme_override_font_sizes/font_size = 15
+text = "FPS:--"
 
 [node name="GfxButton" type="Button" parent="TopBar"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 14
 text = "GFX: LOW"
+
+[node name="SurvivalPanel" type="VBoxContainer" parent="."]
+offset_left = 14.0
+offset_top = 50.0
+offset_right = 330.0
+offset_bottom = 175.0
+theme_override_constants/separation = 4
+
+[node name="HPBar" type="ProgressBar" parent="SurvivalPanel"]
+custom_minimum_size = Vector2(240, 18)
+layout_mode = 2
+modulate = Color(0.95, 0.3, 0.3, 1)
+value = 100.0
+show_percentage = false
+
+[node name="HungerBar" type="ProgressBar" parent="SurvivalPanel"]
+custom_minimum_size = Vector2(240, 16)
+layout_mode = 2
+modulate = Color(0.95, 0.68, 0.25, 1)
+value = 100.0
+show_percentage = false
+
+[node name="ThirstBar" type="ProgressBar" parent="SurvivalPanel"]
+custom_minimum_size = Vector2(240, 16)
+layout_mode = 2
+modulate = Color(0.28, 0.72, 0.98, 1)
+value = 100.0
+show_percentage = false
+
+[node name="InvLabel" type="Label" parent="SurvivalPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
+text = "W:0 S:0 Food:1 Water:1 Parts:0/4"
+
+[node name="QuickActions" type="HBoxContainer" parent="SurvivalPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EatButton" type="Button" parent="SurvivalPanel/QuickActions"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "EAT"
+
+[node name="DrinkButton" type="Button" parent="SurvivalPanel/QuickActions"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "DRINK"
+
+[node name="CraftButton" type="Button" parent="SurvivalPanel/QuickActions"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "CRAFT"
+
+[node name="ObjectiveMarker" type="VBoxContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.0
+offset_top = 12.0
+offset_right = 45.0
+offset_bottom = 66.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="ArrowLabel" type="Label" parent="ObjectiveMarker"]
+layout_mode = 2
+pivot_offset = Vector2(45, 16)
+theme_override_colors/font_color = Color(1, 0.86, 0.28, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+text = "▲"
+
+[node name="DistLabel" type="Label" parent="ObjectiveMarker"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text = "0m"
+
+[node name="QuestPanel" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -335.0
+offset_top = 10.0
+offset_right = -14.0
+offset_bottom = 220.0
+grow_horizontal = 0
+theme_override_constants/separation = 4
+
+[node name="QuestToggleButton" type="Button" parent="QuestPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "QUESTS ▼"
+
+[node name="QuestListLabel" type="Label" parent="QuestPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = ""
 
 [node name="ToastLabel" type="Label" parent="."]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -220.0
-offset_top = 64.0
-offset_right = 220.0
-offset_bottom = 98.0
+offset_left = -240.0
+offset_top = 74.0
+offset_right = 240.0
+offset_bottom = 108.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.96, 0.72, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
@@ -142,3 +304,123 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 text = ""
+
+[node name="CraftModal" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -145.0
+offset_right = 180.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="VBox" type="VBoxContainer" parent="CraftModal"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="CraftModal/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+text = "CRAFTING"
+
+[node name="AxeBtn" type="Button" parent="CraftModal/VBox"]
+layout_mode = 2
+text = "Craft Axe (2 Wood, 2 Stone)"
+
+[node name="SpearBtn" type="Button" parent="CraftModal/VBox"]
+layout_mode = 2
+text = "Craft Spear (3 Wood, 1 Stone)"
+
+[node name="CampfireBtn" type="Button" parent="CraftModal/VBox"]
+layout_mode = 2
+text = "Place Campfire (3 Wood, 2 Stone)"
+
+[node name="BoatBtn" type="Button" parent="CraftModal/VBox"]
+layout_mode = 2
+text = "Build Escape Boat (4 Parts, 6 Wood)"
+
+[node name="CloseBtn" type="Button" parent="CraftModal/VBox"]
+layout_mode = 2
+text = "CLOSE"
+
+[node name="TutorialPanel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -135.0
+offset_right = 240.0
+offset_bottom = 135.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="VBox" type="VBoxContainer" parent="TutorialPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="TutorialPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+text = "WELCOME TO LAST ISLAND"
+
+[node name="Body" type="Label" parent="TutorialPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 2
+text = "Survive and build an escape boat within 10 days!
+• Follow the yellow ▲ arrow at the top to your current quest.
+• Tap INTERACT near trees, rocks, bushes, the spring, boars, or glowing Boat Parts.
+• Watch your Health (red), Hunger (orange), and Thirst (blue)."
+
+[node name="StartBtn" type="Button" parent="TutorialPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "START SURVIVING"
+
+[node name="EndPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -110.0
+offset_right = 210.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="VBox" type="VBoxContainer" parent="EndPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EndTitle" type="Label" parent="EndPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+text = "GAME OVER"
+
+[node name="EndReason" type="Label" parent="EndPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 2
+text = ""
+
+[node name="RestartBtn" type="Button" parent="EndPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "PLAY AGAIN"
